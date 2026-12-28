@@ -23,6 +23,18 @@ let speed;
 let pressed;
 let random = Math.ceil(Math.random() * 400);
 let [head, tail, ...body] = [];
+const createSnakeInitially = () => {
+  let snakeRandom = Math.ceil(Math.random() * 400);
+  console.log(snakeRandom);
+  console.log("inside createSnakeInitially");
+  [head, tail, ...body] = [snakeRandom, snakeRandom - 1, snakeRandom - 2];
+  while ([1, 2].includes(snakeRandom % 20)) {
+    snakeRandom = Math.ceil(Math.random() * 400);
+    console.log("first");
+  }
+  [head, tail, ...body] = [snakeRandom, snakeRandom - 1, snakeRandom - 2];
+};
+createSnakeInitially();
 let opposite = {
   ArrowRight: "ArrowLeft",
   ArrowLeft: "ArrowRight",
@@ -48,7 +60,7 @@ let styleSnake = () => {
   body.forEach(
     (i) =>
       (document.querySelector(`.box :nth-child(${i})`).style.backgroundColor =
-        "orange")
+        "orange"),
   );
   document.querySelector(`.box :nth-child(${tail})`).style.backgroundColor =
     "green";
@@ -56,7 +68,7 @@ let styleSnake = () => {
     "purple";
   if (initalTail)
     document.querySelector(
-      `.box :nth-child(${initalTail})`
+      `.box :nth-child(${initalTail})`,
     ).style.backgroundColor = "rgb(206, 242, 242)";
 };
 
@@ -70,8 +82,7 @@ let restartPage = () => {
     div = document.createElement("div");
     box.appendChild(div);
   }
-  [head, tail, ...body] = [104, 102, 103];
-  [1, 20, 381, 400].forEach((i) => {
+  [(1, 20, 381, 400)].forEach((i) => {
     document.querySelector(`.box :nth-child(${i})`).style.borderRadius = "5px";
   });
   startBtnDiv.classList.add("flex");
@@ -98,7 +109,7 @@ let pauseGame = () => {
 let resumeGame = () => {
   pause.classList.remove("hide");
   resume.classList.add("hide");
-
+  console.log("I'm after resume game");
   // pressed = { key: "ArrowRight" };
   if (Object.keys(opposite).includes(pressed.key) && !isEatingBody(pressed.key))
     createInterval();
